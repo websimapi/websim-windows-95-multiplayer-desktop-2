@@ -1,0 +1,715 @@
+/* Load Windows Regular font */
+@font-face {
+    font-family: 'Windows Regular';
+    src: url('/Windows Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Apply Windows Regular font to all elements with pixelated rendering */
+*, *::before, *::after {
+    font-family: "Windows Regular", "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
+    -webkit-font-smoothing: none !important;
+    -moz-osx-font-smoothing: auto !important;
+    text-rendering: optimizeSpeed !important;
+    image-rendering: pixelated !important;
+    font-smooth: never !important;
+}
+
+/* Desktop background and layout */
+body {
+    margin: 0;
+    padding: 0;
+    background: #008080;
+    overflow: hidden;
+    cursor: default;
+    user-select: none;
+}
+
+/* Login Screen */
+#login-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #008080;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+#login-dialog {
+    width: 400px;
+    height: auto;
+    position: relative;
+}
+
+.login-content {
+    display: flex;
+    padding: 16px;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.login-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+}
+
+.key-icon {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+}
+
+.login-form {
+    flex: 1;
+}
+
+.login-message {
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.login-fields {
+    margin-bottom: 16px;
+}
+
+.field-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.field-group label {
+    min-width: 70px;
+    text-align: right;
+}
+
+.field-group input {
+    flex: 1;
+}
+
+.login-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.login-buttons button {
+    width: 75px;
+    height: 23px;
+    font-size: 11px;
+    border: 2px outset #c0c0c0;
+    background: #c0c0c0;
+    cursor: pointer;
+}
+
+.login-buttons button:active {
+    border: 2px inset #c0c0c0;
+}
+
+/* Hide desktop initially */
+#desktop {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 40px);
+    background: #008080;
+    overflow: hidden;
+    display: none;
+}
+
+/* Desktop Icons */
+.desktop-icon {
+    position: absolute;
+    width: 70px;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 2px;
+}
+
+.desktop-icon:hover {
+    background: rgba(0, 0, 255, 0.3);
+}
+
+.desktop-icon:nth-child(1) { top: 20px; left: 20px; }
+.desktop-icon:nth-child(2) { top: 110px; left: 20px; }
+.desktop-icon:nth-child(3) { top: 200px; left: 20px; }
+.desktop-icon:nth-child(4) { top: 290px; left: 20px; }
+.desktop-icon:nth-child(5) { top: 380px; left: 20px; }
+.desktop-icon:nth-child(6) { top: 470px; left: 20px; }
+.desktop-icon:nth-child(7) { top: 20px; left: 110px; }
+.desktop-icon:nth-child(8) { top: 110px; left: 110px; }
+.desktop-icon:nth-child(9) { top: 200px; left: 110px; }
+
+.desktop-icon-img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+}
+
+.icon-image {
+    margin-bottom: 5px;
+}
+
+.icon-label {
+    color: white;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* Player Cursors */
+.player-cursor {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    z-index: 10000;
+    transition: all 0.1s ease;
+}
+
+.player-cursor::before {
+    content: '🖱️';
+    font-size: 16px;
+}
+
+.player-cursor::after {
+    content: attr(data-username);
+    position: absolute;
+    top: 20px;
+    left: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 2px 4px;
+    font-size: 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+}
+
+/* Window positioning */
+.window {
+    position: absolute;
+    min-width: 200px;
+    min-height: 150px;
+    z-index: 1000;
+}
+
+.window.active {
+    z-index: 1001;
+}
+
+/* Custom window controls */
+.window-header {
+    background: linear-gradient(to right, #0000ff, #000080);
+    color: white;
+    padding: 2px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    height: 18px;
+}
+
+.window-title {
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.title-bar-text {
+    font-family: "Windows Regular", "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
+    -webkit-font-smoothing: none !important;
+    -moz-osx-font-smoothing: auto !important;
+    text-rendering: optimizeSpeed !important;
+}
+
+.window-controls {
+    display: flex;
+    gap: 2px;
+}
+
+/* File list styling */
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+    cursor: pointer;
+}
+
+.file-item:hover {
+    background: #0000ff;
+    color: white;
+}
+
+.file-icon {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+/* Notepad styling */
+#notepad-content {
+    width: 100%;
+    height: 100%;
+    font-family: "Windows Regular", "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
+    -webkit-font-smoothing: none !important;
+    -moz-osx-font-smoothing: auto !important;
+    text-rendering: optimizeSpeed !important;
+    font-size: 12px;
+    resize: none;
+    outline: none;
+    padding: 4px;
+    border: 2px inset #c0c0c0;
+    background: white;
+}
+
+/* Paint toolbar styling */
+.paint-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 4px;
+    align-items: center;
+}
+
+.paint-tools {
+    display: flex;
+    gap: 2px;
+}
+
+.paint-tool {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.paint-tool.active {
+    background: #c0c0c0;
+    border: 2px inset;
+}
+
+.paint-colors {
+    display: flex;
+    gap: 1px;
+}
+
+.color-picker {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #000;
+    cursor: pointer;
+}
+
+#paint-canvas {
+    background: white;
+    cursor: crosshair;
+}
+
+/* Chat styling */
+#chat-messages {
+    height: 150px;
+    overflow-y: auto;
+    padding: 4px;
+    margin-bottom: 4px;
+}
+
+.chat-message {
+    margin-bottom: 2px;
+}
+
+.chat-message .username {
+    font-weight: bold;
+    color: #0000ff;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+#chat-input {
+    flex: 1;
+    border: 2px inset #c0c0c0;
+    padding: 2px 4px;
+    font-size: 11px;
+}
+
+#send-button {
+    border: 2px outset #c0c0c0;
+    background: #c0c0c0;
+    padding: 2px 8px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+#send-button:active {
+    border: 2px inset #c0c0c0;
+}
+
+#players-list {
+    height: 100px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+#players-list h4 {
+    margin: 0 0 4px 0;
+}
+
+.player-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 0;
+}
+
+.player-avatar {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+}
+
+/* Taskbar styling */
+#taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: #c0c0c0;
+    border-top: 2px outset;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    z-index: 2000;
+    display: none;
+}
+
+#start-button {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#start-button:active {
+    border: 2px inset #c0c0c0;
+}
+
+.start-icon {
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated;
+}
+
+#taskbar-programs {
+    flex: 1;
+    display: flex;
+    gap: 2px;
+    margin-left: 4px;
+}
+
+.taskbar-program {
+    height: 32px;
+    padding: 0 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.taskbar-program.active {
+    border: 2px inset;
+}
+
+#taskbar-clock {
+    height: 32px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    border: 2px inset #c0c0c0;
+    background: #c0c0c0;
+}
+
+/* Start Menu styling */
+#start-menu {
+    position: fixed;
+    bottom: 42px;
+    left: 4px;
+    width: 200px;
+    z-index: 2001;
+    background: #c0c0c0;
+    border: 2px outset #c0c0c0;
+}
+
+.start-menu-item {
+    padding: 4px 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.start-menu-item:hover {
+    background: #0000ff;
+    color: white;
+}
+
+.menu-icon {
+    font-size: 16px;
+}
+
+/* Welcome Dialog */
+#welcome-dialog {
+    width: 480px;
+    height: 360px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3000;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 80px);
+}
+
+.welcome-content {
+    padding: 8px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+}
+
+.win95-logo-inline {
+    height: 24px;
+    width: auto;
+    image-rendering: pixelated;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+.welcome-header h2 {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+    color: #000;
+}
+
+.welcome-main {
+    flex: 1;
+    display: flex;
+    gap: 16px;
+}
+
+.welcome-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.welcome-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 120px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.welcome-tip {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.welcome-party {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+}
+
+.tip-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.party-icon {
+    flex-shrink: 0;
+}
+
+.party-hat-icon {
+    width: 20px;
+    height: 20px;
+    image-rendering: pixelated;
+}
+
+.tip-content, .party-content {
+    font-size: 11px;
+    line-height: 1.4;
+    font-family: "Windows Regular", "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
+    -webkit-font-smoothing: none !important;
+    -moz-osx-font-smoothing: auto !important;
+    text-rendering: optimizeSpeed !important;
+    text-align: center;
+}
+
+.welcome-image {
+    width: 320px;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+    align-self: center;
+    margin: 8px 0;
+}
+
+.monitor-graphic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.monitor-screen {
+    width: 120px;
+    height: 90px;
+    background: #008080;
+    border: 3px solid #333;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrow-pointer {
+    color: #00ffff;
+    font-size: 40px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.monitor-base {
+    width: 80px;
+    height: 20px;
+    background: #666;
+    border-radius: 0 0 8px 8px;
+    position: relative;
+}
+
+.monitor-base::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 8px;
+    background: #999;
+    border-radius: 4px;
+}
+
+.welcome-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.welcome-buttons button {
+    padding: 4px 12px;
+    font-size: 11px;
+    border: 2px outset #c0c0c0;
+    background: #c0c0c0;
+    cursor: pointer;
+    font-family: "Windows Regular", "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
+    -webkit-font-smoothing: none !important;
+    -moz-osx-font-smoothing: auto !important;
+    text-rendering: optimizeSpeed !important;
+}
+
+.welcome-buttons button:active {
+    border: 2px inset #c0c0c0;
+}
+
+.welcome-right button {
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    font-size: 11px;
+    border: 2px outset #c0c0c0;
+    background: #c0c0c0;
+    font-family: "Windows Regular", "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
+    -webkit-font-smoothing: none !important;
+    -moz-osx-font-smoothing: auto !important;
+    text-rendering: optimizeSpeed !important;
+}
+
+#welcome-close {
+    border-top: 1px solid #808080;
+    margin-top: 12px;
+    padding-top: 12px;
+    text-align: center;
+}
+
+.welcome-right button:active {
+    border: 2px inset #c0c0c0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .desktop-icon {
+        width: 60px;
+        height: 70px;
+    }
+    
+    .icon-label {
+        font-size: 10px;
+    }
+    
+    .window {
+        min-width: 250px;
+        min-height: 200px;
+    }
+
+    #welcome-dialog {
+        width: 90%;
+        height: 70%;
+        max-width: 480px;
+        max-height: 400px;
+    }
+}

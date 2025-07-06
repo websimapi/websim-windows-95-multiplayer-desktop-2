@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 95 Multiplayer Desktop</title>
+    <link rel="icon" href="Windows logo (without text).ico" type="image/x-icon">
+    <link rel="stylesheet" href="98.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div id="login-dialog" class="window">
+            <div class="title-bar">
+                <div class="title-bar-text">Welcome to Windows</div>
+                <div class="title-bar-controls">
+                    <button class="window-button minimize" aria-label="Minimize"></button>
+                    <button class="window-button maximize" aria-label="Maximize"></button>
+                    <button class="window-button close" aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="login-content">
+                    <div class="login-icon">
+                        <img src="Windows Key (48x48).ico" alt="Windows Key" class="key-icon">
+                    </div>
+                    <div class="login-form">
+                        <div class="login-message">
+                            Type a user name and password to log on to Windows.
+                        </div>
+                        <div class="login-fields">
+                            <div class="field-group">
+                                <label for="username">U̲ser name:</label>
+                                <input type="text" id="username" class="textbox">
+                            </div>
+                            <div class="field-group">
+                                <label for="password">P̲assword:</label>
+                                <input type="password" id="password" class="textbox">
+                            </div>
+                        </div>
+                        <div class="login-buttons">
+                            <button id="login-ok" class="button">OK</button>
+                            <button id="login-cancel" class="button">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="desktop">
+        <!-- Desktop Icons -->
+        <div class="desktop-icon" data-window="my-computer">
+            <div class="icon-image">
+                <img src="/My Computer.ico" alt="My Computer" class="desktop-icon-img">
+            </div>
+            <div class="icon-label">My Computer</div>
+        </div>
+        
+        <div class="desktop-icon" data-window="network-neighborhood">
+            <div class="icon-image">
+                <img src="/Network Neighborhood (48x48px).ico" alt="Network Neighborhood" class="desktop-icon-img">
+            </div>
+            <div class="icon-label">Network Neighborhood</div>
+        </div>
+        
+        <div class="desktop-icon" data-window="inbox">
+            <div class="icon-image">
+                <img src="/Mail.ico" alt="Inbox" class="desktop-icon-img">
+            </div>
+            <div class="icon-label">Inbox</div>
+        </div>
+        
+        <div class="desktop-icon" data-window="recycle-bin">
+            <div class="icon-image">
+                <img src="/Empty Recycle Bin.ico" alt="Recycle Bin" class="desktop-icon-img" id="recycle-bin-icon">
+            </div>
+            <div class="icon-label">Recycle Bin</div>
+        </div>
+        
+        <div class="desktop-icon" data-window="msn">
+            <div class="icon-image">
+                <img src="/MSN.ico" alt="The Microsoft Network" class="desktop-icon-img">
+            </div>
+            <div class="icon-label">The Microsoft Network</div>
+        </div>
+        
+        <div class="desktop-icon" data-window="briefcase">
+            <div class="icon-image">
+                <img src="/Briefcase.ico" alt="My Briefcase" class="desktop-icon-img">
+            </div>
+            <div class="icon-label">My Briefcase</div>
+        </div>
+        
+        <div class="desktop-icon" data-window="notepad">
+            <div class="icon-image">
+                <img src="1.ico" alt="Notepad" class="desktop-icon-img">
+            </div>
+            <div class="icon-label">Notepad</div>
+        </div>
+        
+        <div class="desktop-icon" data-window="paint">
+            <div class="icon-image">
+                <img src="Paint.ico" alt="Paint" class="desktop-icon-img">
+            </div>
+            <div class="icon-label">Paint</div>
+        </div>
+        
+        <div class="desktop-icon" data-window="chat">
+            <div class="icon-image">
+                <img src="/Chat.ico" alt="Chat" class="desktop-icon-img">
+            </div>
+            <div class="icon-label">Chat</div>
+        </div>
+
+        <!-- Player Cursors -->
+        <div id="cursors-container"></div>
+
+        <!-- Welcome Dialog -->
+        <div id="welcome-dialog" class="window" style="display: none;">
+            <div class="title-bar">
+                <div class="title-bar-text">Welcome</div>
+                <div class="title-bar-controls">
+                    <button class="window-button close" aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="welcome-content">
+                    <div class="welcome-header">
+                        <h2>Welcome to <img src="/win-95-multiplayer logo.png" alt="Windows 95 Logo" class="win95-logo-inline"></h2>
+                    </div>
+                    <div class="welcome-main">
+                        <div class="welcome-left">
+                            <img src="/did-you-know_welcome.png" alt="Did you know... To open a program, you just click the Start button, and then click the program's icon." class="welcome-image">
+                        </div>
+                        <div class="welcome-right">
+                            <div class="welcome-party">
+                                <div class="party-icon">
+                                    <img src="/party-hat.ico" alt="Party Hat" class="party-hat-icon">
+                                </div>
+                                <div class="party-content">
+                                    <strong>Celebrating 30 Years of Windows 95!</strong><br>
+                                    Experience the nostalgia of the revolutionary operating system that changed computing forever.
+                                </div>
+                            </div>
+                            <button class="button">What's New</button>
+                            <button class="button">Online Registration</button>
+                            <button id="welcome-close" class="button">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Windows -->
+        <div id="my-computer-window" class="window" style="display: none;">
+            <div class="title-bar">
+                <div class="title-bar-text">My Computer</div>
+                <div class="title-bar-controls">
+                    <button class="window-button minimize" aria-label="Minimize"></button>
+                    <button class="window-button maximize" aria-label="Maximize"></button>
+                    <button class="window-button close" aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="file-list">
+                    <div class="file-item">
+                        <span class="file-icon">💾</span>
+                        <span class="file-name">Floppy (A:)</span>
+                    </div>
+                    <div class="file-item">
+                        <span class="file-icon">💿</span>
+                        <span class="file-name">CD-ROM (D:)</span>
+                    </div>
+                    <div class="file-item">
+                        <span class="file-icon">🖥️</span>
+                        <span class="file-name">Hard Drive (C:)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="notepad-window" class="window" style="display: none;">
+            <div class="title-bar">
+                <div class="title-bar-text">Untitled - Notepad</div>
+                <div class="title-bar-controls">
+                    <button class="window-button minimize" aria-label="Minimize"></button>
+                    <button class="window-button maximize" aria-label="Maximize"></button>
+                    <button class="window-button close" aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <textarea id="notepad-content" class="textbox" placeholder="Type your text here..."></textarea>
+            </div>
+        </div>
+
+        <div id="paint-window" class="window" style="display: none;">
+            <div class="title-bar">
+                <div class="title-bar-text">Untitled - Paint</div>
+                <div class="title-bar-controls">
+                    <button class="window-button minimize" aria-label="Minimize"></button>
+                    <button class="window-button maximize" aria-label="Maximize"></button>
+                    <button class="window-button close" aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="paint-toolbar">
+                    <div class="paint-tools">
+                        <button class="paint-tool active button" data-tool="brush">🖌️</button>
+                        <button class="paint-tool button" data-tool="eraser">🧽</button>
+                        <button class="paint-tool button" data-tool="fill">🪣</button>
+                        <button class="paint-tool button" data-tool="line">📏</button>
+                    </div>
+                    <div class="paint-colors">
+                        <div class="color-picker" data-color="#000000" style="background: #000000;"></div>
+                        <div class="color-picker" data-color="#ff0000" style="background: #ff0000;"></div>
+                        <div class="color-picker" data-color="#00ff00" style="background: #00ff00;"></div>
+                        <div class="color-picker" data-color="#0000ff" style="background: #0000ff;"></div>
+                        <div class="color-picker" data-color="#ffff00" style="background: #ffff00;"></div>
+                        <div class="color-picker" data-color="#ff00ff" style="background: #ff00ff;"></div>
+                        <div class="color-picker" data-color="#00ffff" style="background: #00ffff;"></div>
+                        <div class="color-picker" data-color="#ffffff" style="background: #ffffff;"></div>
+                    </div>
+                </div>
+                <canvas id="paint-canvas" width="400" height="300"></canvas>
+            </div>
+        </div>
+
+        <div id="chat-window" class="window" style="display: none;">
+            <div class="title-bar">
+                <div class="title-bar-text">Chat - Connected Players</div>
+                <div class="title-bar-controls">
+                    <button class="window-button minimize" aria-label="Minimize"></button>
+                    <button class="window-button maximize" aria-label="Maximize"></button>
+                    <button class="window-button close" aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div id="chat-messages" class="sunken-panel"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" class="textbox" placeholder="Type a message...">
+                    <button id="send-button" class="button">Send</button>
+                </div>
+                <div id="players-list">
+                    <h4>Connected Players:</h4>
+                    <div id="players-container" class="sunken-panel"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+        <button id="start-button" class="button">
+            <img src="Windows logo (without text).ico" alt="Windows Logo" class="start-icon">
+            Start
+        </button>
+        <div id="taskbar-programs"></div>
+        <div id="taskbar-clock" class="sunken-panel"></div>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="start-menu" class="window" style="display: none;">
+        <div class="window-body">
+            <div class="start-menu-item" data-action="about">
+                <span class="menu-icon">ℹ️</span>
+                About Windows 95
+            </div>
+            <div class="start-menu-item" data-action="shutdown">
+                <span class="menu-icon">🔌</span>
+                Shut Down...
+            </div>
+        </div>
+    </div>
+
+    <!-- Add startup sound -->
+    <audio id="startup-sound" preload="auto">
+        <source src="https://www.winhistory.de/more/winstart/ogg/win95.ogg" type="audio/ogg">
+    </audio>
+
+    <script src="login.js"></script>
+    <script src="multiplayer.js"></script>
+    <script src="windows.js"></script>
+    <script src="paint.js"></script>
+    <script src="chat.js"></script>
+    <script src="ui.js"></script>
+    <script src="taskbar.js"></script>
+    <script src="desktop.js"></script>
+    <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
