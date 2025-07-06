@@ -54,6 +54,8 @@ class WindowManager {
             window.style.display = 'block';
             this.bringToFront(window);
             window.taskbarManager.addToTaskbar(window);
+        } else {
+            console.error(`Window with ID '${windowId}-window' not found.`);
         }
     }
 

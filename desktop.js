@@ -29,7 +29,7 @@ class Windows95Desktop {
         window.paintManager = new PaintManager();
         window.chatManager = new ChatManager();
         window.uiManager = new UIManager();
-        window.taskbarManager = new TaskbarManager();
+        window.taskbarManager = new TaskbarManager(window.windowManager, window.multiplayerManager);
         
         console.log('Login screen ready');
     }
