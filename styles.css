@@ -102,6 +102,10 @@ body {
     justify-content: flex-end;
 }
 
+.login-buttons .button {
+    margin-left: 4px;
+}
+
 .login-buttons button {
     width: 75px;
     height: 23px;
@@ -273,8 +277,6 @@ body {
     resize: none;
     outline: none;
     padding: 4px;
-    border: 2px inset #c0c0c0;
-    background: white;
 }
 
 /* Paint toolbar styling */
@@ -288,6 +290,10 @@ body {
 .paint-tools {
     display: flex;
     gap: 2px;
+}
+
+.paint-tools .button {
+    margin-right: 2px;
 }
 
 .paint-tool {
@@ -345,23 +351,8 @@ body {
     margin-bottom: 8px;
 }
 
-#chat-input {
-    flex: 1;
-    border: 2px inset #c0c0c0;
-    padding: 2px 4px;
-    font-size: 11px;
-}
-
-#send-button {
-    border: 2px outset #c0c0c0;
-    background: #c0c0c0;
-    padding: 2px 8px;
-    cursor: pointer;
-    font-size: 11px;
-}
-
-#send-button:active {
-    border: 2px inset #c0c0c0;
+.chat-input-area .textbox {
+    margin-right: 4px;
 }
 
 #players-list {
@@ -451,8 +442,6 @@ body {
     display: flex;
     align-items: center;
     font-size: 11px;
-    border: 2px inset #c0c0c0;
-    background: #c0c0c0;
 }
 
 /* Start Menu styling */
@@ -650,7 +639,7 @@ body {
     justify-content: flex-end;
 }
 
-.welcome-buttons button {
+.welcome-buttons .button {
     padding: 4px 12px;
     font-size: 11px;
     border: 2px outset #c0c0c0;
@@ -662,11 +651,11 @@ body {
     text-rendering: optimizeSpeed !important;
 }
 
-.welcome-buttons button:active {
+.welcome-buttons .button:active {
     border: 2px inset #c0c0c0;
 }
 
-.welcome-right button {
+.welcome-right .button {
     width: 100%;
     text-align: center;
     cursor: pointer;
@@ -686,8 +675,13 @@ body {
     text-align: center;
 }
 
-.welcome-right button:active {
+.welcome-right .button:active {
     border: 2px inset #c0c0c0;
+}
+
+/* Ensure 98.css button styles take precedence */
+.button {
+    color: #222 !important;
 }
 
 /* Responsive adjustments */
