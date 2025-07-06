@@ -8,7 +8,7 @@
 }
 
 /* Apply Windows Regular font selectively to avoid overriding 98.css */
-body, .icon-label, .desktop-icon, .welcome-content, .tip-content, .party-content {
+.icon-label, .desktop-icon, .welcome-content, .tip-content, .party-content {
     font-family: "Windows Regular", "Pixelated MS Sans Serif", "MS Sans Serif", "Microsoft Sans Serif", sans-serif;
     -webkit-font-smoothing: none;
     -moz-osx-font-smoothing: auto;
@@ -230,7 +230,7 @@ body {
 }
 
 .title-bar-text {
-    font-family: "Windows Regular", "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
+    font-family: "MS Sans Serif", "Microsoft Sans Serif", sans-serif !important;
     -webkit-font-smoothing: none !important;
     -moz-osx-font-smoothing: auto !important;
     text-rendering: optimizeSpeed !important;
